@@ -1,0 +1,49 @@
+@font-face{font-family:"QM Kai";src:url(../fonts/qm-kai-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"QM Kai";src:url(../fonts/qm-kai-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--deep:#1c3437;--deep2:#28474a;--paper:#e5d3a5;--ink:#2b2118;--seal:#b23a24;--gold:#b08d4c;--soft:#cfc29d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;background:var(--deep);color:#efe4c6;font:400 17px/1.6 "QM Kai","LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f3d98f;outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw)}
+h1{margin:0;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:.06em}
+header p{margin:0;color:var(--soft);font-size:16px}
+#about{margin-left:auto;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold);white-space:nowrap}
+#stage{position:relative;border-block:6px solid var(--gold);background:#d2ba8a;overflow:hidden}
+#scroll{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+#pan::-webkit-scrollbar{display:none}#pan.grab{cursor:grabbing}
+#space{position:relative}
+.mark{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;display:grid;place-items:center}
+.mark::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--seal);border:2px solid #f3e6c2;box-shadow:0 0 0 1.5px rgba(43,33,24,.55)}
+.mark:hover::before,.mark[aria-pressed=true]::before{width:22px;height:22px}
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bar bar" "cap tools" "cap chap";gap:6px 32px;padding:0 max(16px,2vw) max(12px,env(safe-area-inset-bottom,0px))}
+#bar{grid-area:bar;position:relative;height:26px;cursor:pointer;touch-action:none}
+#bar::before{content:"";position:absolute;inset:10px 0;background:var(--deep2);border-radius:3px}
+#thumb{position:absolute;top:7px;bottom:7px;background:var(--gold);border-radius:3px}
+#cap{grid-area:cap;height:92px;overflow:auto}
+#capT{margin:0;font-size:22px;line-height:1.35;font-weight:700}#capB{margin:2px 0 0;max-width:44em}
+#chap,#tools{display:flex;gap:6px}#chap{grid-area:chap;justify-content:flex-end}#tools{grid-area:tools;justify-content:flex-end}
+#chap button{min-height:42px;padding:0 13px;border-radius:4px;color:var(--soft)}
+#chap button[aria-current=true]{background:var(--deep2);color:#fff3d2;font-weight:700}
+#tools button{min-height:42px;padding:0 15px;border:1.5px solid #5b7f7c;border-radius:4px;white-space:nowrap}
+#tools #auto{background:var(--seal);border-color:var(--seal);color:#fff3d8;font-weight:700}
+@media(hover:hover){#chap button:hover,#tools button:hover{background:var(--deep2)}#tools #auto:hover{background:#c64a32}}
+dialog{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;padding:26px 28px 22px;border:0;border-top:8px solid var(--gold);border-bottom:8px solid var(--gold);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,22,24,.72)}
+dialog h2{margin:0 0 8px;font-size:26px;line-height:1.25}dialog h3{margin:18px 0 2px;font-size:19px}dialog p{margin:4px 0 8px}
+dialog ul{margin:4px 0 14px;padding-left:1.3em}dialog a{color:#7e2c1a;overflow-wrap:anywhere}
+#shut{min-height:44px;padding:0 22px;background:var(--deep);color:#fff3d8;border-radius:4px}
+@media(max-width:860px){
+  header{gap:10px;padding-block:6px}h1{font-size:24px}header p{font-size:15px}
+  footer{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "cap" "chap" "tools";gap:8px}
+  #cap{height:122px}#chap{justify-content:space-between;gap:2px}#chap button{flex:1;padding:0 2px}
+  #tools button{flex:1;padding:0 6px}#tools #auto{flex:1.5}
+}
+@media(max-height:520px){
+  header{display:none}#stage{border-block-width:3px}
+  footer{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"chap tools";gap:0 10px;padding-block:4px}
+  #bar,#cap{display:none}#chap{justify-content:flex-start}#chap button{padding:0 8px;min-height:40px}#tools button{flex:0 1 auto;min-height:40px;padding:0 10px}
+}
+@media(max-width:380px){header p{display:none}}
